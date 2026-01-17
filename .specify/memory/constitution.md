@@ -1,55 +1,106 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 → 1.0.0
+- List of modified principles: Populated all principles from template
+- Added sections: Architecture Principles, Phase Standards, Constraints, Success Criteria
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+- Follow-up TODOs: None
+-->
+# Multi-Phase Todo Application (In-Memory → Cloud-Native AI System) Constitution
+
+## Overview
+A progressive Todo application evolving from a simple in-memory Python console app to a full-scale AI-powered, cloud-native system with Kubernetes and event-driven architecture.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Incremental Evolution
+Each phase builds cleanly on the previous one.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Simplicity First, Scalability Later
+Start with the simplest possible solution and only introduce complexity when required.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Clear Separation of Concerns
+Maintain a clear distinction between User Interface (UI), business logic, data storage, and infrastructure.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Production-Ready Mindset
+Adopt a production-ready mindset from the beginning, including practices for logging, testing, and deployment, even in early phases.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Security and Best Practices by Default
+Incorporate security best practices from the start, not as an afterthought.
 
-### [PRINCIPLE_6_NAME]
+## Architecture Principles
 
+### I. Phase Isolation
+Each phase of the application (e.g., In-Memory, Full-Stack, AI-Powered) must be independently runnable and deployable.
 
-[PRINCIPLE__DESCRIPTION]
+### II. Stateless Services Where Possible
+Design services to be stateless to simplify scalability and resilience.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### III. Explicit Data Flow and Contracts
+Ensure data flows are well-defined and service interactions are governed by explicit, versioned contracts (e.g., API schemas).
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Observability-Friendly Design
+Design the system to be observable from the start, with readiness for structured logging, metrics, and tracing.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### V. Cloud-Native Compatibility
+Build with cloud-native principles in mind, ensuring the application is ready for containerization and orchestration.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Phase Standards
+
+### Phase I – In-Memory Console Application
+- **Language**: Python
+- **Runtime**: Console-based (CLI)
+- **Data Storage**: In-memory only (no file or database persistence).
+- **Features**: Create, read, update, delete (CRUD) todos; mark todos as completed; list and filter todos.
+- **Constraints**: No external databases or frameworks.
+- **Code Quality**: Clear function boundaries, type hints where appropriate, and simple, readable logic.
+
+### Phase II – Full-Stack Web Application
+- **Frontend**: Next.js
+- **Backend**: FastAPI
+- **ORM/Data Layer**: SQLModel
+- **Database**: Neon (PostgreSQL)
+- **Features**: RESTful API for todos, persistent storage, and a frontend UI for managing todos.
+- **Standards**: API schema is clearly defined, configuration is environment-based, database connections are secure, and frontend and backend concerns are separated.
+
+### Phase III – AI-Powered Todo Chatbot
+- **AI Stack**: OpenAI ChatKit, Agents SDK, Official MCP SDK
+- **Features**: Natural language todo creation, conversational todo management, and context-aware task suggestions.
+- **Constraints**: AI must not directly mutate data without validation; all AI actions must map to explicit backend operations.
+- **Safety**: Deterministic fallback behavior and clear tool-call boundaries.
+
+### Phase IV – Local Kubernetes Deployment
+- **Containerization**: Docker
+- **Kubernetes**: Minikube
+- **Tooling**: Helm, kubectl-ai, kagent
+- **Standards**: Each service is containerized, Helm charts are used for deployment, and ConfigMaps/Secrets are used correctly.
+- **Goals**: Achieve a local production-like environment with service discovery via Kubernetes.
+
+### Phase V – Advanced Cloud Deployment
+- **Cloud Platform**: DigitalOcean DOKS
+- **Messaging & Runtime**: Kafka, Dapr
+- **Architecture**: Event-driven communication and loose coupling between services.
+- **Standards**: Horizontal scalability, fault tolerance, and observability readiness (logs, metrics, tracing).
+
+## Constraints
+- **Git History**: Maintain a clean, logical Git history for each phase.
+- **Deployability**: Each phase must be deployable independently.
+- **Documentation**: Documentation is required for every phase.
+- **Complexity**: No skipped phases or hidden complexity.
+
+## Success Criteria
+- Phase I runs fully in-memory via a console.
+- Phase II supports persistent, web-based todo management.
+- Phase III enables reliable AI-driven interaction.
+- Phase IV runs locally on Kubernetes without errors.
+- Phase V deploys to the cloud with a scalable, event-driven architecture.
+- The codebase remains maintainable and extensible across all phases.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the single source of truth for project principles and standards. Amendments require review, documentation, and a clear rationale. All development work and code reviews must adhere to the principles outlined herein.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-17 | **Last Amended**: 2026-01-17
